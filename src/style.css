@@ -1,19 +1,212 @@
+:root {
+    --roxo: #39265c;
+    --lilas: #eae3f2;
+    --amarelo: #e8c34d;
+    --fundo: #f8f7f3;
+    --texto: #302b38;
+    --borda: #dedbe3;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
     margin: 0;
-    padding: 32px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-h1 {
-    margin-bottom: 8px;
+/* Cabeçalho */
+
+.cabecalho {
+    background: var(--roxo);
+    color: white;
+    padding: 22px 28px;
 }
 
-p {
-    color: #64748b;
+.cabecalho h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0 0 6px;
+}
+
+.cabecalho p {
+    font-size: 13px;
+    color: #d9cde8;
+    margin: 0;
+}
+
+/* Estrutura principal */
+
+.agenda {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    flex: 1;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--roxo);
+    margin: 0 0 24px;
+}
+
+/* Área de cadastro */
+
+.cadastro {
+    background: var(--lilas);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 11px 10px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #c5bace;
+    border-radius: 4px;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #8a8293;
+}
+
+input:focus {
+    outline: 2px solid #9b85b7;
+    outline-offset: 1px;
+}
+
+button {
+    background: var(--amarelo);
+    color: var(--roxo);
+    border: none;
+    border-radius: 4px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #dcb537;
+}
+
+button:active {
+    background: #cfa82d;
+}
+
+#mensagem {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 14px;
+}
+
+.atalho {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 24px;
+    font-size: 11px;
+    color: #756781;
+}
+
+/* Área de contatos */
+
+.contatos {
+    padding: 28px;
+    min-width: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    text-align: left;
+}
+
+thead {
+    background: #e8e4ed;
+}
+
+th {
+    padding: 12px;
+    color: var(--roxo);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--borda);
+    overflow-wrap: anywhere;
+}
+
+tbody tr:nth-child(even) {
+    background: #efedf2;
+}
+
+tbody tr:hover {
+    background: #eae3f2;
+}
+
+th:first-child {
+    width: 55%;
+}
+
+#lista-vazia {
+    padding: 28px 12px;
+    margin: 0;
+    color: #82798b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Mensagens do sistema */
+
+.sucesso {
+    color: #28734a;
+}
+
+.erro {
+    color: #a12c38;
+}
+
+/* Adaptação para janelas menores */
+
+@media (max-width: 650px) {
+
+    .agenda {
+        grid-template-columns: 1fr;
+    }
+
+    .atalho {
+        margin-top: 0;
+    }
+
+    .contatos {
+        padding: 24px;
+    }
 }

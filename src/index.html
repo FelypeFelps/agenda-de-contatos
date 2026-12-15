@@ -8,7 +8,66 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Agenda de Contatos</h1>
-    <p>Gerencie seus contatos de forma simples.</p>
+
+    <header class="cabecalho">
+        <h1>Agenda de Contatos</h1>
+        <p>Seus contatos em um só lugar.</p>
+    </header>
+
+    <main class="agenda">
+
+        <section class="cadastro">
+            <h2>Novo contato</h2>
+
+            <form id="form-contato">
+
+                <label for="campo-nome">Nome</label>
+                <input
+                    type="text"
+                    id="campo-nome"
+                    placeholder="Nome completo"
+                    autocomplete="off"
+                >
+
+                <label for="campo-telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="campo-telefone"
+                    placeholder="(00) 00000-0000"
+                    autocomplete="off"
+                >
+
+                <button type="submit">+ Adicionar</button>
+
+                <p id="mensagem" role="status"></p>
+
+            </form>
+
+            <p class="atalho">Ctrl + N para novo contato</p>
+        </section>
+
+        <section class="contatos">
+
+            <h2>Contatos cadastrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-contatos"></tbody>
+            </table>
+
+            <p id="lista-vazia">
+                Nenhum contato cadastrado.
+            </p>
+
+        </section>
+
+    </main>
+
 </body>
 </html>
