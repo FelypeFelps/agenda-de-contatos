@@ -1,0 +1,25 @@
+{
+  "name": "agenda-de-contatos",
+  "version": "1.0.0",
+  "description": "Agenda de Contatos desenvolvida com Electron",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FelypeFelps/agenda-de-contatos.git"
+  },
+  "keywords": [],
+  "author": "Luis Felype Monteiro da Silva Sousa",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FelypeFelps/agenda-de-contatos/issues"
+  },
+  "homepage": "https://github.com/FelypeFelps/agenda-de-contatos#readme",
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
