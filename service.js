@@ -1,3 +1,8 @@
+// Remove caracteres que não são números
+function normalizarTelefone(telefone) {
+    return telefone.replace(/\D/g, '');
+}
+
 // Valida as regras de negócio do cadastro
 function validarContato(dados, contatos) {
     const nome = dados.nome.trim();
@@ -11,7 +16,8 @@ function validarContato(dados, contatos) {
     }
 
     const telefoneDuplicado = contatos.some(
-        contato => contato.telefone === telefone
+        contato => normalizarTelefone(contato.telefone) ===
+                   normalizarTelefone(telefone)
     );
 
     if (telefoneDuplicado) {
