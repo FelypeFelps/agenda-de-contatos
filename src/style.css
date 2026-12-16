@@ -210,3 +210,8 @@ th:first-child {
         padding: 24px;
     }
 }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
