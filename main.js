@@ -1,6 +1,9 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
+const repositorio = require('./repositorio');
+const { validarContato } = require('./service');
 
+// Cria a janela principal
 function criarJanela() {
     const janela = new BrowserWindow({
         width: 800,
@@ -8,7 +11,9 @@ function criarJanela() {
         minWidth: 600,
         minHeight: 400,
         title: 'Agenda de Contatos',
+
         webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
             contextIsolation: true,
             nodeIntegration: false
         }
@@ -17,7 +22,32 @@ function criarJanela() {
     janela.loadFile(path.join(__dirname, 'src', 'index.html'));
 }
 
-app.whenReady().then(criarJanela);
+app.whenReady().then(() => {
+
+    // Handler para listar os contatos
+    ipcMain.handle('contatos:listar', () => {
+        return repositorio.carregar();
+    });
+
+    // Handler para cadastrar um contato
+    ipcMain.handle('contatos:cadastrar', async (evento, dados) => {
+        const contatos = await repositorio.carregar();
+
+        const resultado = validarContato(dados, contatos);
+
+        if (!resultado.ok) {
+            return resultado;
+        }
+
+        contatos.push(resultado.contato);
+
+        await repositorio.salvar(contatos);
+
+        return resultado;
+    });
+
+    criarJanela();
+});
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') {
