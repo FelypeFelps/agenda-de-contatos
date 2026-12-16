@@ -4,5 +4,9 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
     listar: () => ipcRenderer.invoke('contatos:listar'),
 
-    cadastrar: (dados) => ipcRenderer.invoke('contatos:cadastrar', dados)
+    cadastrar: (dados) => ipcRenderer.invoke('contatos:cadastrar', dados),
+
+    aoNovoContato: (callback) => {
+        ipcRenderer.on('menu:novo-contato', () => callback());
+    }
 });

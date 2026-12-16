@@ -77,6 +77,13 @@ async function cadastrarContato(evento) {
     }
 }
 
+// Posiciona o cursor no campo de nome
+function novoContato() {
+    campoNome.focus();
+}
+
 formulario.addEventListener('submit', cadastrarContato);
+
+window.api.aoNovoContato(novoContato);
 
 carregarContatos();

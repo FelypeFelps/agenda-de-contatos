@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const path = require('path');
 const repositorio = require('./repositorio');
 const { validarContato } = require('./service');
@@ -20,6 +20,41 @@ function criarJanela() {
     });
 
     janela.loadFile(path.join(__dirname, 'src', 'index.html'));
+}
+
+// Cria o menu nativo
+function criarMenu() {
+    const modelo = [
+        {
+            label: 'Arquivo',
+            submenu: [
+                {
+                    label: 'Novo contato',
+                    accelerator: 'CmdOrCtrl+N',
+                    click: (item, janela) => {
+                        if (janela) {
+                            janela.webContents.send('menu:novo-contato');
+                        }
+                    }
+                },
+                {
+                    type: 'separator'
+                },
+                {
+                    label: 'Sair',
+                    accelerator: 'CmdOrCtrl+Q',
+                    click: () => app.quit()
+                }
+            ]
+        },
+        {
+            label: 'Editar',
+            role: 'editMenu'
+        }
+    ];
+
+    const menu = Menu.buildFromTemplate(modelo);
+    Menu.setApplicationMenu(menu);
 }
 
 app.whenReady().then(() => {
@@ -46,6 +81,7 @@ app.whenReady().then(() => {
         return resultado;
     });
 
+    criarMenu();
     criarJanela();
 });
 
